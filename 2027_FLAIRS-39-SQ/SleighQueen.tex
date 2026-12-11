@@ -97,79 +97,30 @@ LOTS MORE
 %--------------------------------------------------------------------------------------------------
 \section{Architecture}
 
-Figure~\ref{ZigZagLoop} shows the overall process of ShZZaM.
-Initially LLM-N is used to normalize the text, breaking down long sentences, converting metaphors 
-to their literal meaning, etc.
-Each of the following ``ZigZag''s uses a combination of LLMs and ATP tools to translate natural 
-language to logic and back to natural language.
-LLM-L+ATP is used to translate the natural language to typed first-order logic in the 
-TFF syntax~\cite{BP13-TFF1} of the TPTP World~\cite{Sut24}.
-LLM-NL is used to translate the logic back to natural language.
-LLM-S is then used to judge the similarity in meaning of the new and previous natural language
-statements.
-If they are adequately similar - above a ``convergence threshold'', the logic in between them 
-is accepted as the translation.
-If not another zigzag is performed.
-This zizagging continues until the natural language pairs converge to the required level of
-similarity (or a limit is reached).
-Upon convergence the logic is sent to an ATP system, either a theorem prover if there is a
-conjecture, or a model finder if there are only axioms.
-% The result from the ATP system is reported in the SZS format~\cite{Sut08-KEAPPA}.
-If the similarity between the final natural language and the original natural language
-% (which is computed in the zigzag step - see below) 
-is above the ``zigzagging sequence threshold'' the translation is complete.
-Otherwise another zigzagging sequence is performed (or a limit is reached).
-This outermost zigzagging sequence loop ensures that the final natural language is adequately
-similar in meaning to the original natural language.
+Figure~\ref{SleighQueenArch} shows the overall process of SleighQueen.
+Describe architecture.
 
-% \begin{figure*}[bt]
-% \centering
-% \includegraphics[width=\textwidth]{ZigZagLoop.pdf}
-% \alt{The zigzag sequence of natural language to logic to natural language translation.}
-% \caption{ShZZaM process}
-% \label{ZigZagLoop}
-% \end{figure*}
+\begin{figure*}[bt]
+\centering
+\includegraphics[width=\textwidth]{SleighQueenArch.pdf}
+\alt{The SleighQueen architecture.}
+\caption{SleighQueen architecture}
+\label{SleighQueenArch}
+\end{figure*}
 
-The translation from natural language to logic and back - one zigzag, is an iterative one involving
-LLMs and ATP tools.
-Figure~\ref{ZigLoop} shows the details.
-LLM-L is used to translate from natural language to logic.
-The translation is successively checked by ATP tools for syntax errors and type errors.
-If an error occurs the error message is captured and passed back into the LLM-L for another 
-attempt.
-When syntactically and type correct logic is created, LLM-NL translates the logic back to
-the provisional natural language, and LLM-S is used to compare this to the original natural 
-language.
-If the similarity is above an ``acceptance threshold'' the provisional natural language becomes
-the accepted result of the zigzag.
-It is this accepted natural language that is compared to the previous natural language for
-convergence, as explained above.
-If the similarity is below the acceptance threshold then the provisional natural language is
-rejected, and the error is passed back into the LLM-L for another attempt.
-This check prevents the natural language straying too far in meaning from the original natural
-language over multiple zigzags.
+Paragraph about TPTP TFF.
 
-% \begin{figure*}[bt]
-% \centering
-% \includegraphics[width=\textwidth]{ZigLoop.pdf}
-% \alt{The details of the translation from natural language to logic.}
-% \caption{Details of one zigzag}
-% \label{ZigLoop}
-% \end{figure*}
+Paragraph about ShZZaM.
 
-LLMs can translate between natural language and TPTP format TFF logic because they are exposed to
-enough of each in their training.
-The former is the natural result of scraping the world's web sites, etc.
-The latter might be surprising, as TFF is a comparatively small fragment of the data used to train
-LLMs.
-Evidently there are adequate corpora that use TFF that are exposed on the web, e.g., the
-TPTP problem library~\cite{Sut17}, exports from the Isabelle Archive of Formal 
-Proofs~\cite{BH+15}, and exports of the Mizar Mathematical Library~\cite{Urb03}, etc.
+Paragraph about ATP refutations.
+
+Paragraph about Taelja.
+
 
 %--------------------------------------------------------------------------------------------------
 \section{Implementation}
 
-ShZZaM is implemented in Python.
+SleighQueen is implemented in Python.
 The LLMs available are ChatGPT, Gemini, Claude, and DeepSeek.
 Access to ATP is provided via the TPTP World's SystemOnTPTP service~\cite{Sut00-CADE-17}.
 ShZZaM has parameters that allow the selection of LLMs (default ChatGPT) and ATP systems (default
@@ -177,10 +128,8 @@ Vampire~\cite{BB+25} for both theorem proving and model finding), setting the ac
 convergence, and zigzagging sequence thresholds (defaults 0.74, 0.94, 0.94), setting the maximal
 numbers of failures in a Zig (default 10), zigzags in a sequence (default 10), and zigzagging
 sequence repetitions (default 3).
-ShZZaM is available, with test files and the results discussed below, from 
-\smalltt{https://github.com/TPTPWorld/ShZZaM}.
-It can also be run in default mode in SystemB4TPTP, at 
-\smalltt{https://tptp.org/cgi-bin/SystemB4TPTP}.
+SleighQueen can be run in default mode in SystemOnTPTP, at 
+\smalltt{https://tptp.org/cgi-bin/SystemOnTPTP}.
 % by selecting ``English'' as the ``Input as in'' option.
 An API key has to be provided in an initial comment line, e.g.,
 \begin{verbatim}
@@ -209,34 +158,13 @@ Show that the withdrawal caused penalty.''.
 An example of the third type is:
 ``The tornado damaged the house.
 The tornado did not damage the house.''.
-Testing used the default settings, except that Gemini was used for the language translations.
-Each test was run three times so that stochastic variations could be analysed, for a total of 
-72 runs.
-Of the 72 runs, 65 ended in convergence, 36 converged above the zigzagging sequence threshold,
-26 required only one zigzagging sequence, 6 required two sequences, and 40 used all three
-sequences.
-The ATP system confirmed the logical status in 21 of the 24 theorem runs, 17 of the 18 non-theorem
-runs, and 18 of the 30 unsatisfiable axiom set runs.
-ChatGPT produced the best results, with 32 of its 36 results confirmed by the ATP system,
-while Gemini achieved 24 out of 36.
-In two examples Gemini used typed extended first-order logic~\cite{SK18}, i.e., with boolean terms.
-The stochastic variations are interesting:
-Of the 24 sets of three test runs, 10 ChatGPT sets and 7 Gemini sets were confirmed by the ATP
-system in all three runs.
-Manual inspection of the logic outputs showed that only 6 of the ChatGPT sets and 1 of the Gemini
-sets produced essentially the same logic in each of the three runs.
-Thus repeatability is low.
-
-% resulting in 158 runs
-% (not the maximal 216, because some runs used less than the maximal three zigzagging repetitions).
 
 %--------------------------------------------------------------------------------------------------
 \section{Conclusion}
 
-Future work includes adding access to more LLMs, e.g., Grok, testing over larger datasets, e.g., 
-the FOLIO~\cite{HS+24} and ProofWriter~\cite{TDC21} datasets.
-The main weakness of ShZZaM (and speculatively all other LLM-based natural language to logic 
-translators) is its stochastic nature -- the logic produced typically varies between runs.
+Future work includes what?
+The main weakness of SleighQueen (and speculatively all other LLM-based question answering systems
+is its stochastic nature -- the logic and answers produced can vary between runs.
 This is a matter for further and deeper research.
 
 %--------------------------------------------------------------------------------------------------
