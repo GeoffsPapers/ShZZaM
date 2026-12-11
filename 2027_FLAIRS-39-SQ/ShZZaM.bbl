@@ -1,0 +1,80 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Blanchette and Paskevich}{2013}]{BP13-TFF1}
+Blanchette, J., and Paskevich, A.
+\newblock 2013.
+\newblock {TFF1: The TPTP Typed First-order Form with Rank-1 Polymorphism}.
+\newblock In Bonacina, M., ed., {\em {Proceedings of the 24th International
+  Conference on Automated Deduction}}, number 7898 in Lecture Notes in
+  Artificial Intelligence,  414--420.
+\newblock Springer-Verlag.
+
+\bibitem[\protect\citeauthoryear{Blanchette \bgroup et al\mbox.\egroup
+  }{2015}]{BH+15}
+Blanchette, J.; Haslbeck, M.; Matichuk, D.; and Nipkow, T.
+\newblock 2015.
+\newblock {Mining the Archive of Formal Proofs}.
+\newblock In Kerber, M.; Carette, J.; Kaliszyk, C.; Rabe, F.; and Sorge, V.,
+  eds., {\em {Proceedings of the 8th Conference on Intelligent Computer
+  Mathematics}}, number 9150 in Lecture Notes in Computer Science,  3--17.
+\newblock Springer-Verlag.
+
+\bibitem[\protect\citeauthoryear{Bártek \bgroup et al\mbox.\egroup
+  }{2025}]{BB+25}
+Bártek, F.; Bhayat, A.; Coutelier, R.; Hajdu, M.; Hetzenberger, M.; Hozzová,
+  P.; Kovács, L.; Rath, J.; Rawson, M.; Reger, G.; Suda, M.; Schoisswohl, J.;
+  and Voronkov, A.
+\newblock 2025.
+\newblock {The Vampire Diary}.
+\newblock arXiv:2506.03030.
+
+\bibitem[\protect\citeauthoryear{Niles and Pease}{2001}]{NP01}
+Niles, I., and Pease, A.
+\newblock 2001.
+\newblock {Towards A Standard Upper Ontology}.
+\newblock In Welty, C., and Smith, B., eds., {\em {Proceedings of the 2nd
+  International Conference on Formal Ontology in Information Systems}},  2--9.
+
+\bibitem[\protect\citeauthoryear{Sutcliffe and Kotelnikov}{2018}]{SK18}
+Sutcliffe, G., and Kotelnikov, E.
+\newblock 2018.
+\newblock {TFX: The TPTP Extended Typed First-order Form}.
+\newblock In Konev, B.; Urban, J.; and Schulz, S., eds., {\em {Proceedings of
+  the 6th Workshop on Practical Aspects of Automated Reasoning}}, number 2162
+  in CEUR Workshop Proceedings,  72--87.
+
+\bibitem[\protect\citeauthoryear{Sutcliffe}{2000}]{Sut00-CADE-17}
+Sutcliffe, G.
+\newblock 2000.
+\newblock {SystemOnTPTP}.
+\newblock In McAllester, D., ed., {\em {Proceedings of the 17th International
+  Conference on Automated Deduction}}, number 1831 in Lecture Notes in
+  Artificial Intelligence,  406--410.
+\newblock Springer-Verlag.
+
+\bibitem[\protect\citeauthoryear{Sutcliffe}{2017}]{Sut17}
+Sutcliffe, G.
+\newblock 2017.
+\newblock {The TPTP Problem Library and Associated Infrastructure. From CNF to
+  TH0, TPTP v6.4.0}.
+\newblock {\em Journal of Automated Reasoning} 59(4):483--502.
+
+\bibitem[\protect\citeauthoryear{Sutcliffe}{2024}]{Sut24}
+Sutcliffe, G.
+\newblock 2024.
+\newblock {Stepping Stones in the TPTP World}.
+\newblock In Benzm{\"u}ller, C.; Heule, M.; and Schmidt, R., eds., {\em
+  {Proceedings of the 12th International Joint Conference on Automated
+  Reasoning}}, number 14739 in Lecture Notes in Artificial Intelligence,
+  30--50.
+
+\bibitem[\protect\citeauthoryear{Urban}{2003}]{Urb03}
+Urban, J.
+\newblock 2003.
+\newblock {Translating Mizar for First Order Theorem Provers}.
+\newblock In Asperti, A.; Buchberger, B.; and Davenport, J., eds., {\em
+  {Proceedings of the 2nd International Conference on Mathematical Knowledge
+  Management}}, number 2594 in Lecture Notes in Computer Science,  203--215.
+\newblock Springer-Verlag.
+
+\end{thebibliography}
