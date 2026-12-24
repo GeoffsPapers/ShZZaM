@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36">
   <diagram name="Page-1" id="9uLrDlhwsKPzzn9gW-5a">
-    <mxGraphModel dx="1612" dy="1211" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1602" dy="1458" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -406,7 +406,7 @@
             <mxPoint x="200" y="751.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="odJAwLGiWQYp6FsgaUds-1" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;Taelja&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="odJAwLGiWQYp6FsgaUds-1" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;Tälja&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="520" y="720.5" as="geometry" />
         </mxCell>
         <mxCell id="odJAwLGiWQYp6FsgaUds-3" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;ShZZAM&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
@@ -427,7 +427,7 @@
         <mxCell id="odJAwLGiWQYp6FsgaUds-8" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;LLM-NL&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="679.1300000000001" y="721" as="geometry" />
         </mxCell>
-        <mxCell id="sG5O-YhDH0KDOfmC6xep-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="TFF&lt;div&gt;direct proof&lt;/div&gt;" vertex="1">
+        <mxCell id="sG5O-YhDH0KDOfmC6xep-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="TFF&lt;div&gt;forwards proof&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="600" y="820" as="geometry" />
         </mxCell>
         <mxCell id="sG5O-YhDH0KDOfmC6xep-2" edge="1" parent="1" source="odJAwLGiWQYp6FsgaUds-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="sG5O-YhDH0KDOfmC6xep-1" value="">
@@ -487,7 +487,7 @@
             <mxPoint x="200" y="1051.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="qauEiVaoMhWKR_f3nUon-7" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;Taelja&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="qauEiVaoMhWKR_f3nUon-7" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;Tälja&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="520" y="1020.5" as="geometry" />
         </mxCell>
         <mxCell id="qauEiVaoMhWKR_f3nUon-8" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;ShZZAM&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
@@ -508,7 +508,7 @@
         <mxCell id="qauEiVaoMhWKR_f3nUon-12" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;LLM-NL&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;translation&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="679.1300000000001" y="1021" as="geometry" />
         </mxCell>
-        <mxCell id="qauEiVaoMhWKR_f3nUon-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="TFF&lt;div&gt;direct proof&lt;/div&gt;" vertex="1">
+        <mxCell id="qauEiVaoMhWKR_f3nUon-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="TFF&lt;div&gt;forwards proof&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="600" y="1120" as="geometry" />
         </mxCell>
         <mxCell id="qauEiVaoMhWKR_f3nUon-14" edge="1" parent="1" source="qauEiVaoMhWKR_f3nUon-7" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="qauEiVaoMhWKR_f3nUon-13" value="">

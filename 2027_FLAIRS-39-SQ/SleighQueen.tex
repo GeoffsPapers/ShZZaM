@@ -62,43 +62,37 @@ answer.
 Large Language Models (LLMs)~\cite{PR+25} have shown themselves to be useful in a broad range
 of applications~\cite{MK+25}.
 A particular strength of LLMs is their ability to ``understand'' natural language, and provide
-relevant responses in natural language~\cite{NEED}.
+relevant responses in natural language, e.g.,~\cite{Yue25,MC+25}.
 However, it is well known that LLMs make mistakes~\cite{HY+25}, and this is acknowledged on 
 LLMs' web interfaces.
 %  e.g., ChatGPT admits ``ChatGPT can make mistakes. Check important info''.
 In the face of such unreliability, LLMs might not be suitable for end-to-end use in 
 mission-critical applications.
-One aspect of LLMs' weakness is an absence of logical reasoning, and instead they use language
-processing to probablistically infer a sequence of language components that make up their
-response.
+One aspect of LLMs' weakness is an absence of explicit logical reasoning. 
+Instead they use language processing to probablistically infer a sequence of language components
+that make up their response.
 The SleighQueen system described in this paper bypasses this weakness of LLMs by using 
 (auto-)formalization to convert input in natural language to logic, and then using Automated 
 Theorem Proving (ATP) tools to produce a formally verifiable logical response, which is then 
 converted to a natural language response.
 
-There are four phases to SleighQueen's processing:
+%--------------------------------------------------------------------------------------------------
+\section{Architecture}
+
+Figure~\ref{SleighQueenArch} shows the overall process of SleighQueen.
+There are four phases:
 \begin{itemize}
 \item Autoformalization of the input in natural language. 
       This is done using ShZZaM~\cite{SH26-Poster}, which formalizes natural language into typed 
       first-order logic written in the TPTP TFF format~\cite{Sut24}.
 \item ATP processing to produce a TPTP format proof from the TFF.
-      Modern high-performance ATP systems, e.g., Vampire~\cite{BB+25}, E\cite{SCV19}, produce 
+      Modern high-performance ATP systems, e.g., Vampire~\cite{BB+25} or E~\cite{SCV19}, produce 
       proofs by refutation, whose natural language form is often quite unnatural.
 \item Conversion of the ATP's refutation to a natural-deduction style~\cite{Gen35} forwards proof.
       This is done by the Tälja tool~\cite{Kon26}.
-\item Translating the forwards proof to natural language.
+\item Translation of the forwards proof to natural language.
       LLMs can do this task directly, with a high level of fidelity.
 \end{itemize}
-
-Related work
-Richard
-Latest from Adam
-LOTS MORE
-%--------------------------------------------------------------------------------------------------
-\section{Architecture}
-
-Figure~\ref{SleighQueenArch} shows the overall process of SleighQueen.
-Describe architecture.
 
 \begin{figure*}[bt]
 \centering
@@ -108,56 +102,99 @@ Describe architecture.
 \label{SleighQueenArch}
 \end{figure*}
 
-Paragraph about TPTP TFF.
-
-Paragraph about ShZZaM.
-
-Paragraph about ATP refutations.
-
-Paragraph about Taelja.
-
+The pipeline leverages the TPTP World infrastructure~\cite{Sut24}, in particular the TPTP
+typed first-order form (TFF) of the TPTP language that is used for both writing problems
+and writing solutions~\cite{BRS08}.
+In addition to the explicit use of TFF by ATP systems and tools, LLMs ``understand'' TFF thanks 
+to the large amount of TPTP format data on the internet, e.g., the TPTP and TSTP 
+libraries~\cite{Sut07-CSR}.
+As a result the components have been easy to link together without intermediate processing, 
+by a Python script.
 
 %--------------------------------------------------------------------------------------------------
-\section{Implementation}
+\section{Components}
 
-SleighQueen is implemented in Python.
-The LLMs available are ChatGPT, Gemini, Claude, and DeepSeek.
-Access to ATP is provided via the TPTP World's SystemOnTPTP service~\cite{Sut00-CADE-17}.
-ShZZaM has parameters that allow the selection of LLMs (default ChatGPT) and ATP systems (default
-Vampire~\cite{BB+25} for both theorem proving and model finding), setting the acceptance,
-convergence, and zigzagging sequence thresholds (defaults 0.74, 0.94, 0.94), setting the maximal
-numbers of failures in a Zig (default 10), zigzags in a sequence (default 10), and zigzagging
-sequence repetitions (default 3).
+\paragraph{ShZZaM:}
+Autoformalization of natural language to a logical form is difficult due to the ambiguous nature 
+of natural language statements, especially informally expressed statements. 
+Work in this area includes LINC~\cite{OG+23}, FOLIO~\cite{HS+24}, and LINA~\cite{LL+24-arXiv}. 
+ShZZaM takes a unqiue iterative approach to the translation process, zigzagging between natural 
+language and logic.
+Initially an LLM is used to normalize the input natural language, breaking down long sentences, 
+converting metaphors to their literal meaning, etc. 
+Following normalization a sequences of ``zigzag''s is performed, using a combination of LLMs and 
+ATP tools to translate natural language to TFF and back to natural language. 
+After each zigzag an LLM is used to judge the similarity in meaning of the new and 
+previous natural language.
+While they are not adequately similar another zigzag is performed.
+This continues until convergence to an adequately similar pair of natural languages.
+A final check is made to ensure that the final natural language and the original 
+input natural language are adequately similar, in which case the TFF between the pair is
+accepted as the TFF output.
+
+\paragraph{ATP:}
+Say a bit here.
+
+\paragraph{Tälja:}
+all about it.
+
+\paragraph{TFF to NL:}
+Any language you want.
+
+%--------------------------------------------------------------------------------------------------
+\section{Example}
+
+Initial testing has been done on test texts from SUMO-based research~\cite{NP01,TP+25-NeSy}.
+An illustrative example is:
+``If a country is a member of NATO, it will protect any member that is attacked. 
+Sweden is a member of NATO. 
+Germany is a member of NATO.
+Russia attacked Germany.
+Show that Sweden will protect Germany.''.
+The TFF problem produced by ShZZaM includes type declarations, axioms, and a conjecture (just
+extracts for brevity):
+\begin{footnotesize}
+\begin{verbatim}
+tff(country_type,type,country: $tType ).
+tff(sweden_type,type,sweden: country ).
+tff(member_type,type,member: country > $o ).
+   ...
+tff(nato,axiom,
+    ! [C: country,M: country,A: country] :
+      ( ( member(C) & member(M) 
+        & attack(A,M) )
+     => protects(C,M) ) ).
+tff(sweden,axiom, member(sweden) ).
+   ...
+tff(attacked,axiom,attack(russia,germany) ).
+tff(protects,conjecture,
+     protects(sweden,germany) ).
+\end{verbatim}
+\end{footnotesize}
+The refutation produced by E has three key parts: the negated conjecture saying that
+Sweden will not protect Germany, a lemma that all NATO members will protect Germany because it
+has been attacked by Russia, and their combination with the fact that Sweden is a NATO member to 
+complete a refutation.
+After processing by Tälja the forwards proof combines the NATO protection axiom with the fact of 
+the attack, and with Sweden and Germany's membership of NATO, to produce the protection theorem.
+The LLM converts this forwards proof to (essentially - some verbiage omitted for brevity):
+``We know that Russia has attacked Germany, that Germany is a member of NATO, and that Sweden is 
+a member of NATO. 
+Since Germany has been attacked by Russia, the collective defense principle applies.
+It follows that Sweden will protect Germany.
+
 SleighQueen can be run in default mode in SystemOnTPTP, at 
 \smalltt{https://tptp.org/cgi-bin/SystemOnTPTP}.
 % by selecting ``English'' as the ``Input as in'' option.
 An API key has to be provided in an initial comment line, e.g.,
 \begin{verbatim}
 # OPENAI_API_KEY=the_user_api_key
-Show me that Socrates was mortal.
-\end{verbatim}
-% DISCUSS ``Is there'' and ``Show that''.
-% No tool needs to be selected -- just ``ProcessProblem''.
-
-\vspace*{-1em}
-Initial testing has been done on 12 test texts from SUMO-based research~\cite{NP01,TP+25-NeSy}.
-There are four texts that are expected to produce axioms with a provable conjecture, three texts
-that that are expected to produce axioms with an unprovable conjecture, and five contradictory
-texts that are expected to produce unsatisfiable axioms.
-An example of the first type is:
-``If a country is a member of NATO, it will protect any member that is attacked. 
-Sweden is a member of NATO. 
+Sweden is a member of NATO.
 Germany is a member of NATO.
 Russia attacked Germany.
-Show that Sweden will protect Germany.''.
-An example of the second type is:
-``Terry possesses a Traditional Savings Account.
-Terry withdrew from the Traditional Savings Account.
-The bank penalized Terry.
-Show that the withdrawal caused penalty.''.
-An example of the third type is:
-``The tornado damaged the house.
-The tornado did not damage the house.''.
+Show that Sweden will protect Germany.
+\end{verbatim}
+% DISCUSS ``Is there'' and ``Show that''.
 
 %--------------------------------------------------------------------------------------------------
 \section{Conclusion}
@@ -166,6 +203,10 @@ Future work includes what?
 The main weakness of SleighQueen (and speculatively all other LLM-based question answering systems
 is its stochastic nature -- the logic and answers produced can vary between runs.
 This is a matter for further and deeper research.
+
+Weakness of ATP systems converting TFF to CNF.
+We are investigating LLMs going from natural langue input directly to TFF forwards proof, in 
+the same language, no Skolemization.
 
 %--------------------------------------------------------------------------------------------------
 \bibliographystyle{flairs}
