@@ -136,7 +136,29 @@ accepted as the TFF output.
 Geoff to say a bit here.
 
 \paragraph{Tälja:}
-Lydia to write half a column for here.
+The refutations found by ATP systems are hard to follow.
+They derive a contradiction from the axioms and the negated conjecture, so that a reader has to
+keep track of which steps depend on the latter.
+Each inference step also relies on unification.
+Work on making such proofs readable includes translations of resolution proofs to natural
+deduction~\cite{MF86,Hua96,Mei00} and the Isar proofs of Sledgehammer~\cite{BB+16}.
+Tälja targets problems whose axioms and conjecture are Horn clauses, i.e., clauses with at most
+one positive literal, which read as facts and rules.
+It converts a refutation found by E, Twee, or Vampire into a direct proof that proceeds forwards
+from the axioms to the conjecture.
+Tälja first expands the refutation into a tree, and instantiates the tree with the unifiers of
+its inferences.
+It then orders the clauses of the tree so that every fact is proved before it is used.
+Each rule is applied to facts that have already been proved, which yields a new fact, until the
+conjecture is reached.
+Rewriting with equations is collected into chains of equalities, and a derived clause that is
+used several times becomes a lemma.
+Each step of the resulting proof cites the single axiom or lemma that it applies, and checking
+a step requires only matching.
+Tälja outputs the proof as structured text, as a derivation in the TPTP format, or as a Lean
+proof.
+On the Horn problems of the TPTP library, it translates nearly all of the refutations that these
+three ATP systems find.
 
 \paragraph{TFF to NL:}
 Geoff todo. Any language you want.
