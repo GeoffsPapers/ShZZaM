@@ -32,11 +32,11 @@
 }{\end{enumerate}}
 
 \pdfinfo{
-/Title (SleighQueen: Answering Questions with ATP and LLMs)
+/Title (SleighQueen: Answering Questions with \\ Automated Theorem Proving and Large Language Models)
 /Author (Geoff Sutcliffe, Lydia Kondylidou)}
 \setcounter{secnumdepth}{2}  
 \begin{document}
-\title{SleighQueen: Answering Questions with ATP and LLMs}
+\title{SleighQueen: Answering Questions with \\ Automated Theorem Proving and Large Language Models}
 \author{Geoff Sutcliffe\\
 University of Miami\\
 Coral Gables, USA
@@ -51,8 +51,8 @@ Munich, Germany
 \begin{abstract}
 \begin{quote}
 This paper describes SleighQueen, a reasoning tool that uses LLMs to translate a natural 
-language question to typed first-order logic, uses automated theorem proving tools to find a 
-proof that answers the question, and uses an LLM to translate the proof to a natural language 
+language question to typed first-order logic, automated theorem proving tools to find a 
+proof that answers the question, and an LLM to translate the proof to a natural language 
 answer.
 \end{quote}
 \end{abstract}
@@ -62,7 +62,7 @@ answer.
 Large Language Models (LLMs)~\cite{PR+25} have shown themselves to be useful in a broad range
 of applications~\cite{MK+25}.
 A particular strength of LLMs is their ability to ``understand'' natural language, and provide
-relevant responses in natural language, e.g.,~\cite{Yue25,MC+25}.
+answer questions in natural language, e.g.,~\cite{Yue25,MC+25}.
 However, it is well known that LLMs make mistakes~\cite{HY+25}, and this is acknowledged on 
 LLMs' web interfaces.
 %  e.g., ChatGPT admits ``ChatGPT can make mistakes. Check important info''.
@@ -72,9 +72,9 @@ One aspect of LLMs' weakness is an absence of explicit logical reasoning.
 Instead they use language processing to probablistically infer a sequence of language components
 that make up their response.
 The SleighQueen system described in this paper bypasses this weakness of LLMs by using 
-(auto-)formalization to convert input in natural language to logic, and then using Automated 
+autoformalization to convert input in natural language to logic, and then using Automated 
 Theorem Proving (ATP) tools to produce a formally verifiable logical response, which is then 
-converted to a natural language response.
+converted by an LLM to a natural language response.
 
 %--------------------------------------------------------------------------------------------------
 \section{Architecture}
@@ -82,12 +82,12 @@ converted to a natural language response.
 Figure~\ref{SleighQueenArch} shows the overall process of SleighQueen.
 There are four phases:
 \begin{itemize}
-\item Autoformalization of the input in natural language. 
-      This is done using ShZZaM~\cite{SH26-Poster}, which formalizes natural language into typed 
-      first-order logic written in the TPTP TFF format~\cite{Sut24}.
-\item ATP processing to produce a TPTP format proof from the TFF.
-      Modern high-performance ATP systems, e.g., Vampire~\cite{BB+25} or E~\cite{SCV19}, produce 
-      proofs by refutation, whose natural language form is often quite unnatural.
+\item Autoformalization of the input into natural language. 
+      This is done using ShZZaM~\cite{SH26-Poster}, which formalizes natural language into the
+      TPTP typed first-order logic (TFF) language~\cite{BRS08}.
+\item ATP reasoning to produce a TPTP format proof from the TFF.
+      Most modern high-performance ATP systems, e.g., Vampire~\cite{BB+25} and E~\cite{SCV19},
+      produce proofs by refutation.
 \item Conversion of the ATP's refutation to a natural-deduction style~\cite{Gen35} forwards proof.
       This is done by the Tälja tool~\cite{Kon26}.
 \item Translation of the forwards proof to natural language.
@@ -103,13 +103,13 @@ There are four phases:
 \end{figure*}
 
 The pipeline leverages the TPTP World infrastructure~\cite{Sut24}, in particular the TPTP
-typed first-order form (TFF) of the TPTP language that is used for both writing problems
-and writing solutions~\cite{BRS08}.
-In addition to the explicit use of TFF by ATP systems and tools, LLMs ``understand'' TFF thanks 
-to the large amount of TPTP format data on the internet, e.g., the TPTP and TSTP 
+language that is used for writing both problems and solutions~\cite{Sut23-IGPL}.
+In this work the typed first-order form (TFF) is used~\cite{BRS08}.
+In addition to the explicit use of TFF by ATP systems and tools, LLMs also ``understand'' TFF,
+thanks to the large amount of TPTP format data on the internet, e.g., in the TPTP and TSTP 
 libraries~\cite{Sut07-CSR}.
-As a result the components have been easy to link together without intermediate processing, 
-by a Python script.
+As a result it has been quite easy to link together the components of SleighQueen as a Python 
+script, without intermediate processing.
 
 %--------------------------------------------------------------------------------------------------
 \section{Components}
@@ -133,7 +133,15 @@ input natural language are adequately similar, in which case the TFF between the
 accepted as the TFF output.
 
 \paragraph{ATP:}
-Geoff to say a bit here.
+Automated Theorem Proving deals with the task of proving theorems from axioms - the derivation of
+conclusions that follow inevitably from known facts~\cite{RV01}.
+The converse task of disproving conjectures is another facet of interest\cite{CS03,BN10}. 
+The axioms and conjecture are written in an appropriately expressive logic, and the solutions 
+(proofs and models) are often similarly written in logic\cite{Sut23-IGPL}. 
+High-performance ATP systems are highlighted in the annual CADE ATP System Competition 
+(CASC)~\cite{Sut16}, and the competition reports provide detailed information about the various
+systems~\cite{Sut27-CASC}.
+SleighQueen is configured to use the E system~\cite{SCV19}, but other systems can also be used.
 
 \paragraph{Tälja:}
 The refutations found by ATP systems are hard to follow.
@@ -160,8 +168,14 @@ proof.
 On the Horn problems of the TPTP library, it translates nearly all of the refutations that these
 three ATP systems find.
 
-\paragraph{TFF to NL:}
-Geoff todo. Any language you want.
+\paragraph{LLMs for translation to natural language:}
+The task of presenting formal proofs in natural language is well established, 
+e.g.,~\cite{Che76,WS97,HBC99}.
+Recently new possibilities for this task have emerged with the use of LLMs, 
+e.g.,~\cite{GW+25,HMF25}.
+SleighQueen takes a simple direct approach, asking an LLM to translate the proof directly.
+SleighQueen offers an option to specify the language, which provides the possibility of asking
+a question in one language (typically English), and getting an answer in another.
 
 %--------------------------------------------------------------------------------------------------
 \section{Example}
